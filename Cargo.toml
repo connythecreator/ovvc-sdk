@@ -1,0 +1,21 @@
+[workspace]
+resolver = "3"
+members = ["crates/ovvc-sdk"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "GPL-3.0-or-later"
+rust-version = "1.95"
+readme = "README.md"
+keywords = ["chat", "p2p", "libp2p", "voice", "serverless"]
+categories = ["network-programming", "cryptography", "multimedia::audio"]
+publish = false
+
+[workspace.dependencies]
+tempfile = "3"
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "sync", "time", "net", "io-util", "signal", "process", "fs"] }
+ovvc-control = { path = "../ovvc-utils/crates/ovvc-control" }
+ovvc-core = { path = "../ovvc-utils/crates/ovvc-core" }
+ovvc-ipc = { path = "../ovvc-utils/crates/ovvc-ipc" }
+ovvc-remote = { path = "../ovvc-utils/crates/ovvc-remote" }
