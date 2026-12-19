@@ -852,7 +852,7 @@ checksum = "04744f49eae99ab78e0d5c0b603ab218f515ea8cfe5a456d7629ad883a3b6e7d"
 
 [[package]]
 name = "ovvc-client-api"
-version = "0.1.0"
+version = "0.5.0-alpha.1"
 dependencies = [
  "anyhow",
  "libp2p-identity",
@@ -867,7 +867,7 @@ dependencies = [
 
 [[package]]
 name = "ovvc-control"
-version = "0.1.0"
+version = "0.5.0-alpha.1"
 dependencies = [
  "blake3",
  "ovvc-core",
@@ -880,7 +880,7 @@ dependencies = [
 
 [[package]]
 name = "ovvc-core"
-version = "0.1.0"
+version = "0.5.0-alpha.1"
 dependencies = [
  "base64",
  "blake3",
@@ -896,7 +896,7 @@ dependencies = [
 
 [[package]]
 name = "ovvc-ipc"
-version = "0.1.0"
+version = "0.5.0-alpha.1"
 dependencies = [
  "directories",
  "libc",
@@ -913,7 +913,7 @@ dependencies = [
 
 [[package]]
 name = "ovvc-media"
-version = "0.1.0"
+version = "0.5.0-alpha.1"
 dependencies = [
  "ovvc-core",
  "serde",
@@ -923,7 +923,7 @@ dependencies = [
 
 [[package]]
 name = "ovvc-remote"
-version = "0.1.0"
+version = "0.5.0-alpha.1"
 dependencies = [
  "anyhow",
  "ovvc-client-api",
@@ -936,7 +936,7 @@ dependencies = [
 
 [[package]]
 name = "ovvc-sdk"
-version = "0.1.0"
+version = "0.5.0-alpha.1"
 dependencies = [
  "ovvc-control",
  "ovvc-core",
