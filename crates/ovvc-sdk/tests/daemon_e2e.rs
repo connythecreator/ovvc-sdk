@@ -27,8 +27,19 @@ const BUDGET: Duration = Duration::from_secs(30);
 
 static DAEMON_BINARY: OnceLock<PathBuf> = OnceLock::new();
 
+/// These tests share process environment and a daemon socket. Serialize them
+/// so a plain `cargo test` cannot race the discovery test against the E2E.
+static SERIAL: std::sync::Mutex<()> = std::sync::Mutex::new(());
+
+fn serial() -> std::sync::MutexGuard<'static, ()> {
+    SERIAL
+        .lock()
+        .unwrap_or_else(|poisoned| poisoned.into_inner())
+}
+
 #[test]
 fn daemon_binary_honours_ovvc_daemon_bin() {
+    let _serial = serial();
     let dir = tempfile::tempdir().expect("temp dir");
     let fake = dir.path().join("ovvc-daemon");
     std::fs::write(&fake, b"#!/bin/sh\n").expect("write fake");
@@ -198,6 +209,7 @@ impl Drop for Daemon {
 
 #[test]
 fn an_sdk_client_attaches_sends_pages_subscribes_and_streams_a_blob() {
+    let _serial = serial();
     let mut daemon = Daemon::start();
     assert!(daemon.wait_ready(BUDGET), "daemon did not become ready");
 
