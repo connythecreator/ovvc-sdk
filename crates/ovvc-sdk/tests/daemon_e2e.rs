@@ -84,7 +84,13 @@ fn resolve_daemon_binary() -> PathBuf {
         );
         let target = std::env::var_os("CARGO_TARGET_DIR")
             .map(PathBuf::from)
-            .map(|dir| if dir.is_absolute() { dir } else { src.join(dir) })
+            .map(|dir| {
+                if dir.is_absolute() {
+                    dir
+                } else {
+                    src.join(dir)
+                }
+            })
             .unwrap_or_else(|| src.join("target"));
         return target
             .join("debug")
