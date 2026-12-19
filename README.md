@@ -38,6 +38,11 @@ Run it against a sibling checkout:
 OVVC_DAEMON_SRC="$(pwd)/../ovvc" cargo test --test daemon_e2e -- --test-threads=1
 ```
 
+## History
+
+The crate history starts from the split of `open-voice-video-chat` at commit
+`14c69a8` (2026-12-19). The earlier history remains in that repository.
+
 ## Licence
 
 GPL-3.0-or-later. See `LICENSE`.

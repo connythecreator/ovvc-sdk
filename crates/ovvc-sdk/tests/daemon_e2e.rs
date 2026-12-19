@@ -71,8 +71,11 @@ fn resolve_daemon_binary() -> PathBuf {
             "could not build ovvc-daemon in {}",
             src.display()
         );
-        return src
-            .join("target")
+        let target = std::env::var_os("CARGO_TARGET_DIR")
+            .map(PathBuf::from)
+            .map(|dir| if dir.is_absolute() { dir } else { src.join(dir) })
+            .unwrap_or_else(|| src.join("target"));
+        return target
             .join("debug")
             .join(format!("ovvc-daemon{}", std::env::consts::EXE_SUFFIX));
     }
