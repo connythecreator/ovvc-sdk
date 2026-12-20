@@ -4,8 +4,8 @@ A documented client SDK over the local ovvc daemon. It attaches through the
 existing `ovvc-remote` facade, keeps the postcard wire types out of its public
 signatures, and returns one error taxonomy for every layer.
 
-This is the first implementation slice (Phase 7.9 Stage 1). The wire protocol
-is the stable contract; the Rust API may change.
+This is the first implementation slice. The wire protocol is the stable
+contract; the Rust API may change.
 
 ## Example
 
@@ -69,14 +69,15 @@ fn main() -> ovvc_sdk::Result<()> {
 There are two contracts and only one is stable.
 
 - **The wire is stable.** `Frame`/`Op`/`Reply`/`DaemonEvent` shapes are pinned
-  by `IPC_PROTOCOL` in `docs/VERSIONS.md`. A daemon and SDK on the same major
-  keep talking when only additive frames changed.
+  by `IPC_PROTOCOL`, documented in `docs/VERSIONS.md` of the `ovvc` repository.
+  A daemon and SDK on the same major keep talking when only additive frames
+  changed.
 - **The Rust API may break.** There is no Rust ABI promise: a user recompiles
   on upgrade. A crate-major bump may accompany a wire-major bump or a removed
   method; a crate-minor bump may accompany a wire-major bump. The numbers move
   independently.
-- `SDK_VERSION` is pinned in `docs/VERSIONS.md` and checked by
-  `scripts/check-version-pins.sh`.
+- `SDK_VERSION` is pinned to the crate version and checked by the `ovvc`
+  repository's `scripts/check-version-pins.sh`.
 - Attach refuses a daemon whose wire major this build does not speak, and a
   daemon older than `MIN_DAEMON_VERSION`, with a message naming both versions.
   A missing capability refuses only the method that needs it, before any
