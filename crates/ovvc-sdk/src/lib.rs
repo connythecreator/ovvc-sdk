@@ -674,9 +674,22 @@ impl Sdk {
 
     /// Search one guild's message log.
     pub fn search(&self, guild_id: GuildId, query: &str, limit: usize) -> Result<Vec<SearchHit>> {
-        self.require(Capabilities::SEARCH, "search()", "search")?;
-        self.client
-            .search(guild_id, query, limit)?
+        Ok(self.search_page(guild_id, query, limit)?.0)
+    }
+
+    /// Search and report whether older events were left unexamined.
+    ///
+    /// The flag is the only way to tell "no matches" from "the scan stopped";
+    /// a caller showing an empty result should say the search was partial.
+    pub fn search_page(
+        &self,
+        guild_id: GuildId,
+        query: &str,
+        limit: usize,
+    ) -> Result<(Vec<SearchHit>, bool)> {
+        self.require(Capabilities::SEARCH, "search_page()", "search")?;
+        let (hits, more) = self.client.search_page(guild_id, query, limit)?;
+        let hits = hits
             .into_iter()
             .map(|hit| {
                 Event::new(hit.guild_id, hit.event).map(|event| SearchHit {
@@ -685,7 +698,8 @@ impl Sdk {
                     body: hit.body,
                 })
             })
-            .collect::<Result<Vec<_>>>()
+            .collect::<Result<Vec<_>>>()?;
+        Ok((hits, more))
     }
 
     fn require(&self, bit: u64, method: &str, capability: &str) -> Result<()> {
